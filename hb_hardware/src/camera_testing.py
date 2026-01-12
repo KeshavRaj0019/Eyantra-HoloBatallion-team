@@ -197,9 +197,9 @@ class CameraTester(Node):
             elif key == ord('i'):
                 self.print_camera_info()
             
-            # Print FPS every 30 frames
-            if frame_count % 30 == 0:
-                print(f"Frames: {frame_count} | Actual FPS: {actual_fps:.2f}")
+            # # Print FPS every 30 frames
+            # if frame_count % 30 == 0:
+            #     print(f"Frames: {frame_count} | Actual FPS: {actual_fps:.2f}")
         
         print(f"\nTest completed. Total frames: {frame_count}")
         print(f"Average FPS: {frame_count / elapsed_time:.2f}")

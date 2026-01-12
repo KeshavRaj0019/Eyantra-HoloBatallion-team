@@ -17,6 +17,10 @@ install(DIRECTORY
 # Install Python scripts as executables
 install(PROGRAMS
   src/camera_testing.py
+  src/hb_communication.py
+  src/holonomic_perception.py
+  src/holonomic_controller.py
+  src/multiholonomic_controller.py
   DESTINATION lib/${PROJECT_NAME}
 )
 
