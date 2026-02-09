@@ -20,10 +20,19 @@ set(msg_files
   msg/Poses2D.msg
   msg/BotCmd.msg
   msg/BotCmdArray.msg
+  msg/HardwareBotCmd.msg
+  msg/HardwareBotCmdArray.msg
+)
+
+set(srv_files
+  srv/HWBotCmd.srv
+  srv/AssignCrate.srv
+  srv/AssignTask.srv
 )
 
 rosidl_generate_interfaces(${PROJECT_NAME}
   ${msg_files}
+  ${srv_files}
   DEPENDENCIES builtin_interfaces
   ADD_LINTER_TESTS
 )

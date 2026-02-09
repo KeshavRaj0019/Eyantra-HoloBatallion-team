@@ -76,7 +76,6 @@ class HolonomicController(Node):
         self.pid_theta = PID(**self.pid_params['w'])
 
         self.bot_pose_sub_ = self.create_subscription(Poses2D, '/bot_pose', self.bot_pose_cb, 10)
-        self.bot_pose_sub_  # prevent unused variable warning
         self.crate_pose_sub_ = self.create_subscription(Poses2D, '/crate_pose', self.crate_pose_cb, 10)
         self.publisher = self.create_publisher(BotCmdArray, '/bot_cmd', 10)
         self.attach_client = self.create_client(AttachLink, '/attach_link')

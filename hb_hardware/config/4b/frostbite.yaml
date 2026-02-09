@@ -1,0 +1,10 @@
+/**:
+  ros__parameters:
+    bot_name: frostbite
+    bot_id: 2
+    dock_x: 1568.0
+    dock_y: 205.0
+    dock_theta: 90.0
+    clearance_distance: 254.0
+    position_threshold: 20.0
+    angle_threshold: 5.0

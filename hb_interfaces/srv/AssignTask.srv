@@ -1,0 +1,11 @@
+string bot_name
+int32 bot_id
+---
+bool assigned
+int32 crate_id
+float32[] path_to_crate_x
+float32[] path_to_crate_y
+float32[] path_to_drop_x
+float32[] path_to_drop_y
+float32[] path_to_dock_x
+float32[] path_to_dock_y

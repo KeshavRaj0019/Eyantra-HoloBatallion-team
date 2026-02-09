@@ -5,6 +5,12 @@ from launch import LaunchDescription
 from launch_ros.actions import Node
 
 def generate_launch_description():
+    localisation_node = Node(
+        package='hb_hardware',
+        executable='holonomic_perception.py',
+        name='localisation_node',
+        output='screen'
+    )
     hb_perception_node = Node(
         package='hb_hardware',
         executable='camera_testing.py',
@@ -12,12 +18,6 @@ def generate_launch_description():
         output='screen'
     )
 
-    localisation_node = Node(
-        package='hb_hardware',
-        executable='holonomic_perception.py',
-        name='localisation_node',
-        output='screen'
-    )
 
     communication_bridge_node = Node(
         package='hb_hardware',

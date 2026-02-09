@@ -1,0 +1,7 @@
+string bot_name
+int32 bot_id
+---
+bool assigned
+int32 crate_id
+float32 drop_x
+float32 drop_y

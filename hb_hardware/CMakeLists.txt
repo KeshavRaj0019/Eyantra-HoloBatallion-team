@@ -11,6 +11,7 @@ find_package(ament_cmake REQUIRED)
 # Install launch files
 install(DIRECTORY
   launch
+  config
   DESTINATION share/${PROJECT_NAME}/
 )
 
@@ -20,7 +21,11 @@ install(PROGRAMS
   src/hb_communication.py
   src/holonomic_perception.py
   src/holonomic_controller.py
+  src/holonomic_driver.py
   src/multiholonomic_controller.py
+  src/holonomic_allocator.py
+  src/holonomic_watcher.py
+  src/holonomic_follower.py
   DESTINATION lib/${PROJECT_NAME}
 )
 

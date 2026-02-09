@@ -217,7 +217,7 @@ class PoseDetector(Node):
                             if marker_id in [0, 2, 4]:  # Bot markers
                                 self.tracked_bots[int(marker_id)] = {'id': int(marker_id),'x': float(world_x),
                                     'y': float(world_y),'w': 0.0,'stamp': now}
-                            elif marker_id == 12:  # Crate markers
+                            elif marker_id in [12, 13, 16, 14, 30, 21]:  # Crate markers
                                 # crate_poses.append({'id': int(marker_id), 'x': world_x, 'y': world_y, 'w': 0.0})
                                 # self.get_logger().info(f"{marker_id}, {world_x}, {world_y}")
                                 self.tracked_crates[int(marker_id)] = {'id': int(marker_id), 'x': float(world_x), 'y': float(world_y), 'w': 0.0}
@@ -297,7 +297,7 @@ class PoseDetector(Node):
                                 self.tracked_bots[marker_id]['stamp'] = (
                                     self.get_clock().now().nanoseconds * 1e-9
                                 )
-                        elif marker_id == 12:  # Crate markers
+                        elif marker_id in [12, 13, 16, 14, 30, 21]:  # Crate markers
                             for pose in crate_poses:
                                 if pose['id'] == marker_id:
                                     pose['w'] = yaw_deg
@@ -328,7 +328,7 @@ class PoseDetector(Node):
             # Display the image with detected markers
             # cv2.namedWindow('Perception Node', cv2.WINDOW_NORMAL)
             cv2.namedWindow('Detected Markers', cv2.WINDOW_NORMAL)
-            cv2.resizeWindow('Detected Markers', 1540, 920)
+            cv2.resizeWindow('Detected Markers', 1240, 620)
             cv2.imshow('Detected Markers', undistorted_image)
             cv2.waitKey(1)
         

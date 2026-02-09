@@ -94,7 +94,7 @@ def generate_launch_description():
     ld.add_action(gz_sim_bridge)
     ld.add_action(robot_state_publisher_cmd)
     ld.add_action(spawn_holonomic_bot)
-    # ld.add_action(hb_perception_node)
+    ld.add_action(hb_perception_node)
     ld.add_action(hb_bridge)
     ld.add_action(box_spawner)
     return ld

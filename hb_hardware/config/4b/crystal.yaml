@@ -1,0 +1,10 @@
+/**:
+  ros__parameters:
+    bot_name: crystal
+    bot_id: 0
+    dock_x: 1218.0
+    dock_y: 205.0
+    dock_theta: 90.0
+    clearance_distance: 254.0
+    position_threshold: 20.0
+    angle_threshold: 5.0
