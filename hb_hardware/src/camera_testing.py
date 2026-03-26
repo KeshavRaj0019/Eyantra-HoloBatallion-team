@@ -13,7 +13,7 @@ class CameraTester(Node):
     def __init__(self):
         super().__init__('camera_tester_node')
         
-        self.CAMERA_ID = 'video2'
+        self.CAMERA_ID = 'video0'
         self.bridge = CvBridge()
         
         # Create publisher for /image_raw topic
@@ -40,6 +40,7 @@ class CameraTester(Node):
                 ["v4l2-ctl", "-d", f"/dev/{self.CAMERA_ID}", "--set-fmt-video=width=1920,height=1080,pixelformat=MJPG"]
             )
             subprocess.run(["v4l2-ctl", "-d", f"/dev/{self.CAMERA_ID}", "-c", "auto_exposure=1"])
+            subprocess.run(["v4l2-ctl", "-d", f"/dev/{self.CAMERA_ID}", "-c", "brightness=200"])
         except subprocess.CalledProcessError as e:
             print(f"Warning: v4l2-ctl command failed: {e}")
 
@@ -58,6 +59,7 @@ class CameraTester(Node):
         # Set resolution
         self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1920)
         self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 1080)
+        self.cap.set(cv2.CAP_PROP_BRIGHTNESS, 200)
         
         # Print camera properties
         self.print_camera_info()
