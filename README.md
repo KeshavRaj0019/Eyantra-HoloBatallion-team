@@ -22,8 +22,12 @@
 
 ## Team
 
-<!-- TODO: team members and roles -->
-_To be added._
+Team HB_2708:
+
+- Nitye Gupta ([@Nitye](https://github.com/Nitye))
+- Keshav ([@KeshavRaj0019](https://github.com/KeshavRaj0019))
+- Sanidhya Ojha ([@SanidhyaOjha](https://github.com/SanidhyaOjha))
+- Rup ([@rnrc](https://github.com/rnrc))
 
 ---
 
