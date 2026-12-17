@@ -10,6 +10,15 @@ find_package(ament_cmake REQUIRED)
 # uncomment the following section in order to fill in
 # further dependencies manually.
 # find_package(<dependency> REQUIRED)
+find_package(gz_ros2_control REQUIRED)
+
+# Gazebo system plugins: gz_ros2_control and the link attacher used in Task 2.
+# An environment hook adds both to the plugin path when the workspace is sourced.
+get_filename_component(GZ_ROS2_CONTROL_LIB_DIR "${gz_ros2_control_DIR}/../../../lib" ABSOLUTE)
+install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/../libignition_link_attacher.so
+  DESTINATION lib/${PROJECT_NAME}
+)
+ament_environment_hooks("${CMAKE_CURRENT_SOURCE_DIR}/env-hooks/${PROJECT_NAME}.dsv.in")
 
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)

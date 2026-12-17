@@ -1,0 +1,4 @@
+prepend-non-duplicate;IGN_GAZEBO_SYSTEM_PLUGIN_PATH;lib/hb_description
+prepend-non-duplicate;IGN_GAZEBO_SYSTEM_PLUGIN_PATH;@GZ_ROS2_CONTROL_LIB_DIR@
+prepend-non-duplicate;GZ_SIM_SYSTEM_PLUGIN_PATH;lib/hb_description
+prepend-non-duplicate;GZ_SIM_SYSTEM_PLUGIN_PATH;@GZ_ROS2_CONTROL_LIB_DIR@
