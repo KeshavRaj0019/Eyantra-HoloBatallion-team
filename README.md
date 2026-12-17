@@ -70,8 +70,8 @@ The competition is split into stages. Each stage builds on the previous one:
 | **3** (3a–3c) | Nov–Dec 2025 | Build the robots from the kit and test each subsystem (motors, electromagnet, IR sensor, Wi-Fi). Calibrate the real overhead camera (**3c**). *(3a/3b inferred from the test scripts)* | `hardware_test_scripts/`, `hb_testing` camera test package | `submissions/task_3c/` (calibration image + intrinsics, 1920×1080) |
 | **4a** | Dec 2025 – Jan 2026 | Perception on **real hardware**: publish live robot and crate poses from the real camera | `evaluator` (task4a) | `hb_hardware` (perception, camera, MQTT bridge), `submissions/task_4a/` |
 | **4b** | Jan – Feb 2026 | Drive the **real robots** to their targets and docks | `evaluator` (task4b) | `hb_hardware` driver + allocator, `config/4b`, `submissions/task_4b/` |
-| **5a** | Jan – Feb 2026 | Real-hardware delivery run: 2 red crates → D1, 2 green → D2, with collision penalties | `evaluator` (task5a) | `hb_hardware`, `config/5a`, `submissions/task_5a/` |
-| **5b** | Feb 2026 | Harder real-hardware run: 3 red → D1 (with a stacking bonus), 1 green → D2 | `evaluator` (task5b) | `hb_hardware`, `config/5b`, `submissions/task_5b/` |
+| **5a** | Jan – Feb 2026 | Real-hardware delivery run: 2 red crates → D1, 2 green → D2, with collision penalties | `evaluator` (task5a) | `hb_hardware` (run with the 4a + 4b launch files), `submissions/task_5a/` |
+| **5b** | Feb 2026 | Harder real-hardware run: 3 red → D1 (with a stacking bonus), 1 green → D2 | `evaluator` (task5b) | `hb_hardware` (run with the 4a + 4b launch files), `submissions/task_5b/` |
 | **6 / Finale** | Feb – Mar 2026 | Full warehouse run *(details not public)* | `evaluator` (task6a, task6b, finale) | evaluators included for completeness. No Task 6 work here. |
 
 The evaluators and the `box_placer_*` / `autoeval_*` / `hb_bridge` programs are compiled or obfuscated (PyArmor) binaries supplied by e-Yantra. They are included unchanged.
@@ -181,8 +181,10 @@ Hardware run (laptop and robots on the same Wi-Fi network; set `BROKER_IP` in `h
 ```bash
 ros2 launch hb_hardware task_4a_launch.py        # camera + perception + MQTT bridge
 ros2 launch hb_hardware task_4b_launch.py        # drivers, allocator, watcher
-ros2 launch evaluator task5a.launch.py           # e-Yantra local evaluator
+ros2 launch evaluator task5a.launch.py           # e-Yantra local evaluator (task4a … task6b, finale)
 ```
+
+The Task 5 runs used these same two launch files. The only change was the crate ID list in `holonomic_perception.py` (see `submissions/task_5a/` and `submissions/task_5b/`). `task_5a_launch.py`, `task_5b_launch.py` and `config/5a`, `config/5b` are unfinished stubs with empty parameter files and do not run. `perception_launch.py` starts only the camera and perception nodes.
 
 Firmware: open a sketch from `firmware/final/` in the Arduino IDE with ESP32 board support and the `ESP32Servo` and `PubSubClient` libraries.
 
